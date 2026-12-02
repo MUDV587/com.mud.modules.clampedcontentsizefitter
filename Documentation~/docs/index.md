@@ -4,7 +4,7 @@
 
 It keeps the familiar ContentSizeFitter workflow: choose a fit mode per axis, then optionally clamp the final size.
 
-![Horizontal Max](images/demo-horizontal-max.png)
+![H / Max Width](images/demo-h-max-width.png)
 
 ## Highlights
 
@@ -12,7 +12,7 @@ It keeps the familiar ContentSizeFitter workflow: choose a fit mode per axis, th
 - Optional min/max clamp per axis
 - Clamps only fitted axes (`Unconstrained` axes are untouched)
 - Custom inspector with enable toggles
-- Multi-page side-by-side comparison sample scene with min/max range frames and hit-status feedback
+- Single-scene demo with feature list, side-by-side comparison, and live parameter controls
 
 ## Package
 

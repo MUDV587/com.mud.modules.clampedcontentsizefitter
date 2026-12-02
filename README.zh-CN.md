@@ -8,17 +8,31 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![UPM Git URL](https://img.shields.io/badge/UPM-Git%20URL-blue)](https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter)
 
-### Horizontal Max
+### H / Max Width
 
-![Horizontal Max](Documentation~/docs/images/demo-horizontal-max.png)
+![H / Max Width](Documentation~/docs/images/demo-h-max-width.png)
 
-### Vertical Max
+### H / Min + Max Width
 
-![Vertical Max](Documentation~/docs/images/demo-vertical-max.png)
+![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.png)
 
-### Min + Max
+### V / Max Height
 
-![Min + Max](Documentation~/docs/images/demo-min-max.png)
+![V / Max Height](Documentation~/docs/images/demo-v-max-height.png)
+
+### V / Min + Max Height
+
+![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.png)
+
+## 边界演示
+
+| H / Max Width | H / Min + Max Width |
+|---|---|
+| ![H Max Width](Documentation~/docs/images/demo-h-max-width.gif) | ![H Min+Max Width](Documentation~/docs/images/demo-h-min-max-width.gif) |
+
+| H / Min Width | V / Min + Max Height |
+|---|---|
+| ![H Min Width](Documentation~/docs/images/demo-h-min-width.gif) | ![V Min+Max Height](Documentation~/docs/images/demo-v-min-max-height.gif) |
 
 ## 功能
 
@@ -26,7 +40,7 @@
 - **按轴可选 Clamp** - 可独立配置 `Min Width`、`Max Width`、`Min Height`、`Max Height`。
 - **只作用于受控轴** - 仅当对应轴 Fit 模式不是 `Unconstrained` 时才应用 clamp。
 - **Inspector 友好** - 自定义编辑器只显示受控轴的 clamp 字段，并提供启用开关。
-- **可播放对比 Sample** - 多页左右对比场景，带可见 min/max 范围框和实时命中状态反馈。
+- **可播放对比 Sample** - 单场景 demo，带功能列表、左右对比、可见范围反馈和实时参数调节。
 
 ## 环境要求
 
@@ -43,7 +57,7 @@
 4. 输入：
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 ```
 
 5. 点击 **Add**。
@@ -53,7 +67,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
 在 `Packages/manifest.json` 中添加：
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
 ```
 
 ## 快速开始
@@ -76,10 +90,8 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
 
 在 Package Manager 中导入 **ClampedContentSizeFitter Demo**。示例包含：
 
-- `ClampedContentSizeFitterDemo.unity` - 多页 demo 场景，支持 Prev/Next 切换和内容按钮（`Short/Medium/Long/Multi-line`）；每页左右对比原生 `ContentSizeFitter` 与 `ClampedContentSizeFitter`。
-- `ClampedContentSizeFitterDemoController.cs` - 驱动单个对比区域：循环文本并实时显示 size/fit/min/max 信息。
-- `ClampedContentSizeFitterDemoPageController.cs` - 处理页面切换和案例标题/说明。
-- `ClampedContentSizeFitterDemo.cs` - 配置 clamp 值的最小脚本示例。
+- `ClampedContentSizeFitterDemo.unity` - 单场景 demo：左侧为功能/案例列表，中间为左右对比（原生 `ContentSizeFitter` vs `ClampedContentSizeFitter`），右侧为说明与参数调节面板。
+- `ClampedContentSizeFitterDemo.cs` - 构建 demo UI，处理案例切换、内容切换和实时参数调整。
 
 ## 文档
 

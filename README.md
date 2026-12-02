@@ -8,17 +8,31 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![UPM Git URL](https://img.shields.io/badge/UPM-Git%20URL-blue)](https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter)
 
-### Horizontal Max
+### H / Max Width
 
-![Horizontal Max](Documentation~/docs/images/demo-horizontal-max.png)
+![H / Max Width](Documentation~/docs/images/demo-h-max-width.png)
 
-### Vertical Max
+### H / Min + Max Width
 
-![Vertical Max](Documentation~/docs/images/demo-vertical-max.png)
+![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.png)
 
-### Min + Max
+### V / Max Height
 
-![Min + Max](Documentation~/docs/images/demo-min-max.png)
+![V / Max Height](Documentation~/docs/images/demo-v-max-height.png)
+
+### V / Min + Max Height
+
+![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.png)
+
+## Boundary Demos
+
+| H / Max Width | H / Min + Max Width |
+|---|---|
+| ![H Max Width](Documentation~/docs/images/demo-h-max-width.gif) | ![H Min+Max Width](Documentation~/docs/images/demo-h-min-max-width.gif) |
+
+| H / Min Width | V / Min + Max Height |
+|---|---|
+| ![H Min Width](Documentation~/docs/images/demo-h-min-width.gif) | ![V Min+Max Height](Documentation~/docs/images/demo-v-min-max-height.gif) |
 
 ## Features
 
@@ -26,7 +40,7 @@
 - **Optional clamps per axis** - Configure `Min Width`, `Max Width`, `Min Height`, and `Max Height` independently.
 - **Axis-aware behavior** - Clamps are applied only when the corresponding fit mode is not `Unconstrained`.
 - **Inspector-friendly** - Custom editor shows clamp fields only for fitted axes, with enable toggles.
-- **Playable comparison sample** - Multi-page demo scene with side-by-side comparison, visible min/max range frames, and live hit-status feedback.
+- **Playable comparison sample** - Single-scene demo with feature list, side-by-side comparison, visible range feedback, and live parameter controls.
 
 ## Requirements
 
@@ -43,7 +57,7 @@
 4. Enter:
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 ```
 
 5. Click **Add**.
@@ -53,7 +67,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
 Add this entry to `Packages/manifest.json`:
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
 ```
 
 ## Quick Start
@@ -76,10 +90,8 @@ Add this entry to `Packages/manifest.json`:
 
 Import **ClampedContentSizeFitter Demo** from Package Manager. The sample includes:
 
-- `ClampedContentSizeFitterDemo.unity` - Multi-page demo scene with Prev/Next switching and manual content buttons (`Short/Medium/Long/Multi-line`). Each page shows a side-by-side comparison: native `ContentSizeFitter` vs `ClampedContentSizeFitter`.
-- `ClampedContentSizeFitterDemoController.cs` - Drives one comparison area: cycles text and updates live size/fit/min/max info.
-- `ClampedContentSizeFitterDemoPageController.cs` - Handles page switching and case titles/descriptions.
-- `ClampedContentSizeFitterDemo.cs` - Minimal script example for configuring clamp values.
+- `ClampedContentSizeFitterDemo.unity` - Single-scene demo with a left feature/case list, middle side-by-side comparison (native `ContentSizeFitter` vs `ClampedContentSizeFitter`), and right description/parameter panel.
+- `ClampedContentSizeFitterDemo.cs` - Builds the demo UI and handles case switching, content switching, and live parameter adjustments.
 
 ## Documentation
 

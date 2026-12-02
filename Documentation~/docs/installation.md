@@ -8,7 +8,7 @@
 4. Enter:
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 ```
 
 ## manifest.json
@@ -16,7 +16,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0
 Add to `Packages/manifest.json`:
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.0"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
 ```
 
 ## Requirements
