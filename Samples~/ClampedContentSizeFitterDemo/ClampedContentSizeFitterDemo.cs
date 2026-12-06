@@ -14,10 +14,10 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
             [TextArea(2, 6)] public string description;
             public ContentSizeFitter.FitMode horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             public ContentSizeFitter.FitMode verticalFit = ContentSizeFitter.FitMode.Unconstrained;
-            public float minWidth = -1;
-            public float maxWidth = -1;
-            public float minHeight = -1;
-            public float maxHeight = -1;
+            public float MinWidth = -1;
+            public float MaxWidth = -1;
+            public float MinHeight = -1;
+            public float MaxHeight = -1;
             public int defaultContent;
         }
 
@@ -106,20 +106,20 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
 
         private readonly DemoCase[] _cases =
         {
-            new DemoCase{ title="H / Min Width", description="Horizontal min boundary only.\n\nSwitch Small → Large: CSF shrinks below min; CCSF stops at minWidth.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, minWidth=200, defaultContent=0 },
-            new DemoCase{ title="H / Max Width", description="Horizontal max boundary only.\n\nSwitch Small → Large: CSF keeps growing; CCSF stops at maxWidth.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, maxWidth=200, defaultContent=2 },
-            new DemoCase{ title="H / Min + Max Width", description="Horizontal min and max boundaries.\n\nSmall hits min, Large hits max.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, minWidth=140, maxWidth=200, defaultContent=0 },
-            new DemoCase{ title="V / Min Height", description="Vertical min boundary only.\n\nSwitch Small → Large: CSF shrinks below min; CCSF stops at minHeight.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, minHeight=100, defaultContent=0 },
-            new DemoCase{ title="V / Max Height", description="Vertical max boundary only.\n\nSwitch Small → Large: CSF keeps growing; CCSF stops at maxHeight.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, maxHeight=150, defaultContent=2 },
-            new DemoCase{ title="V / Min + Max Height", description="Vertical min and max boundaries.\n\nSmall hits min, Large hits max.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, minHeight=70, maxHeight=170, defaultContent=0 },
-            new DemoCase{ title="Playground", description="Adjust fit modes, clamp limits, and content freely.\n\nExplore any combination.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.PreferredSize, minWidth=120, maxWidth=320, minHeight=60, maxHeight=160, defaultContent=1 },
+            new DemoCase{ title="H / Min Width", description="Horizontal min boundary only.\n\nSwitch Small → Large: CSF shrinks below min; CCSF stops at MinWidth.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, MinWidth=200, defaultContent=0 },
+            new DemoCase{ title="H / Max Width", description="Horizontal max boundary only.\n\nSwitch Small → Large: CSF keeps growing; CCSF stops at MaxWidth.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, MaxWidth=200, defaultContent=2 },
+            new DemoCase{ title="H / Min + Max Width", description="Horizontal min and max boundaries.\n\nSmall hits min, Large hits max.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.Unconstrained, MinWidth=140, MaxWidth=200, defaultContent=0 },
+            new DemoCase{ title="V / Min Height", description="Vertical min boundary only.\n\nSwitch Small → Large: CSF shrinks below min; CCSF stops at MinHeight.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, MinHeight=100, defaultContent=0 },
+            new DemoCase{ title="V / Max Height", description="Vertical max boundary only.\n\nSwitch Small → Large: CSF keeps growing; CCSF stops at MaxHeight.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, MaxHeight=150, defaultContent=2 },
+            new DemoCase{ title="V / Min + Max Height", description="Vertical min and max boundaries.\n\nSmall hits min, Large hits max.", horizontalFit=ContentSizeFitter.FitMode.Unconstrained, verticalFit=ContentSizeFitter.FitMode.PreferredSize, MinHeight=70, MaxHeight=170, defaultContent=0 },
+            new DemoCase{ title="Playground", description="Adjust fit modes, clamp limits, and content freely.\n\nExplore any combination.", horizontalFit=ContentSizeFitter.FitMode.PreferredSize, verticalFit=ContentSizeFitter.FitMode.PreferredSize, MinWidth=120, MaxWidth=320, MinHeight=60, MaxHeight=160, defaultContent=1 },
         };
 
         private int _currentCase;
         private int _contentIndex;
-        private ContentSizeFitter.FitMode _hFit;
-        private ContentSizeFitter.FitMode _vFit;
-        private float _minW = -1, _maxW = -1, _minH = -1, _maxH = -1;
+        private ContentSizeFitter.FitMode _horizontalFit;
+        private ContentSizeFitter.FitMode _verticalFit;
+        private float _minWidth = -1, _maxWidth = -1, _minHeight = -1, _maxHeight = -1;
 
         private void Awake()
         {
@@ -135,21 +135,21 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
         {
             WireArray(navButtons, SelectCase);
             WireArray(contentButtons, SetContent);
-            WireArray(hFitButtons, i => { _hFit = (ContentSizeFitter.FitMode)i; ApplyState(); RefreshControls(); });
-            WireArray(vFitButtons, i => { _vFit = (ContentSizeFitter.FitMode)i; ApplyState(); RefreshControls(); });
+            WireArray(hFitButtons, i => { _horizontalFit = (ContentSizeFitter.FitMode)i; ApplyState(); RefreshControls(); });
+            WireArray(vFitButtons, i => { _verticalFit = (ContentSizeFitter.FitMode)i; ApplyState(); RefreshControls(); });
 
-            Wire(minWOff, () => { _minW = -1; ApplyState(); RefreshControls(); });
-            Wire(minWMinus, () => { _minW = Step(_minW, -20f); ApplyState(); RefreshControls(); });
-            Wire(minWPlus, () => { _minW = Step(_minW, 20f); ApplyState(); RefreshControls(); });
-            Wire(maxWOff, () => { _maxW = -1; ApplyState(); RefreshControls(); });
-            Wire(maxWMinus, () => { _maxW = Step(_maxW, -20f); ApplyState(); RefreshControls(); });
-            Wire(maxWPlus, () => { _maxW = Step(_maxW, 20f); ApplyState(); RefreshControls(); });
-            Wire(minHOff, () => { _minH = -1; ApplyState(); RefreshControls(); });
-            Wire(minHMinus, () => { _minH = Step(_minH, -10f); ApplyState(); RefreshControls(); });
-            Wire(minHPlus, () => { _minH = Step(_minH, 10f); ApplyState(); RefreshControls(); });
-            Wire(maxHOff, () => { _maxH = -1; ApplyState(); RefreshControls(); });
-            Wire(maxHMinus, () => { _maxH = Step(_maxH, -10f); ApplyState(); RefreshControls(); });
-            Wire(maxHPlus, () => { _maxH = Step(_maxH, 10f); ApplyState(); RefreshControls(); });
+            Wire(minWOff, () => { _minWidth = -1; ApplyState(); RefreshControls(); });
+            Wire(minWMinus, () => { _minWidth = Step(_minWidth, -20f); ApplyState(); RefreshControls(); });
+            Wire(minWPlus, () => { _minWidth = Step(_minWidth, 20f); ApplyState(); RefreshControls(); });
+            Wire(maxWOff, () => { _maxWidth = -1; ApplyState(); RefreshControls(); });
+            Wire(maxWMinus, () => { _maxWidth = Step(_maxWidth, -20f); ApplyState(); RefreshControls(); });
+            Wire(maxWPlus, () => { _maxWidth = Step(_maxWidth, 20f); ApplyState(); RefreshControls(); });
+            Wire(minHOff, () => { _minHeight = -1; ApplyState(); RefreshControls(); });
+            Wire(minHMinus, () => { _minHeight = Step(_minHeight, -10f); ApplyState(); RefreshControls(); });
+            Wire(minHPlus, () => { _minHeight = Step(_minHeight, 10f); ApplyState(); RefreshControls(); });
+            Wire(maxHOff, () => { _maxHeight = -1; ApplyState(); RefreshControls(); });
+            Wire(maxHMinus, () => { _maxHeight = Step(_maxHeight, -10f); ApplyState(); RefreshControls(); });
+            Wire(maxHPlus, () => { _maxHeight = Step(_maxHeight, 10f); ApplyState(); RefreshControls(); });
         }
 
         private static float Step(float value, float delta)
@@ -170,8 +170,8 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
             if (index < 0 || index >= _cases.Length) return;
             _currentCase = index;
             var c = _cases[index];
-            _hFit = c.horizontalFit; _vFit = c.verticalFit;
-            _minW = c.minWidth; _maxW = c.maxWidth; _minH = c.minHeight; _maxH = c.maxHeight;
+            _horizontalFit = c.horizontalFit; _verticalFit = c.verticalFit;
+            _minWidth = c.MinWidth; _maxWidth = c.MaxWidth; _minHeight = c.MinHeight; _maxHeight = c.MaxHeight;
             _contentIndex = Mathf.Clamp(c.defaultContent, 0, ContentValues.Length - 1);
 
             if (caseTitle != null) caseTitle.text = c.title;
@@ -193,29 +193,29 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
 
         private void ApplyState()
         {
-            ApplyToArea(left, false);
-            ApplyToArea(right, true);
+            ApplyToArea(left);
+            ApplyToArea(right);
             SetContent(_contentIndex);
             RefreshNavButtons();
             RefreshControls();
             UpdateStats();
         }
 
-        private void ApplyToArea(ComparisonArea a, bool clamped)
+        private void ApplyToArea(ComparisonArea a)
         {
             if (a?.fitter == null) return;
-            a.fitter.horizontalFit = _hFit;
-            a.fitter.verticalFit = _vFit;
+            a.fitter.horizontalFit = _horizontalFit;
+            a.fitter.verticalFit = _verticalFit;
             var c = a.fitter as ClampedContentSizeFitter;
             if (c != null)
             {
-                c.minWidth = _minW; c.maxWidth = _maxW; c.minHeight = _minH; c.maxHeight = _maxH;
+                c.MinWidth = _minWidth; c.MaxWidth = _maxWidth; c.MinHeight = _minHeight; c.MaxHeight = _maxHeight;
             }
             if (a.contentPanel != null)
             {
                 var sz = a.contentPanel.sizeDelta;
-                if (_hFit == ContentSizeFitter.FitMode.Unconstrained) sz.x = 340;
-                if (_vFit == ContentSizeFitter.FitMode.Unconstrained) sz.y = 140;
+                if (_horizontalFit == ContentSizeFitter.FitMode.Unconstrained) sz.x = 340;
+                if (_verticalFit == ContentSizeFitter.FitMode.Unconstrained) sz.y = 140;
                 a.contentPanel.sizeDelta = sz;
             }
         }
@@ -232,26 +232,24 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
             if (a?.fitter == null || a.contentPanel == null) return;
             var rect = a.contentPanel.rect;
             var clamped = a.fitter as ClampedContentSizeFitter;
-            float minW = clamped != null ? clamped.minWidth : -1;
-            float maxW = clamped != null ? clamped.maxWidth : -1;
-            float minH = clamped != null ? clamped.minHeight : -1;
-            float maxH = clamped != null ? clamped.maxHeight : -1;
+            float minW = clamped != null ? clamped.MinWidth : -1;
+            float maxW = clamped != null ? clamped.MaxWidth : -1;
+            float minH = clamped != null ? clamped.MinHeight : -1;
+            float maxH = clamped != null ? clamped.MaxHeight : -1;
 
-            string wState = AxisState(rect.width, a.fitter.horizontalFit, minW, maxW, clamped != null);
-            string hState = AxisState(rect.height, a.fitter.verticalFit, minH, maxH, clamped != null);
-            bool hit = wState.Contains("Hit") || hState.Contains("Hit");
+            string widthState = AxisState(rect.width, a.fitter.horizontalFit, minW, maxW, clamped != null);
+            string heightState = AxisState(rect.height, a.fitter.verticalFit, minH, maxH, clamped != null);
+            bool hit = widthState.Contains("Hit") || heightState.Contains("Hit");
 
             if (a.info != null)
             {
                 a.info.color = hit ? hitInfoColor : normalInfoColor;
-                a.info.text = $"Size: {rect.width:0} x {rect.height:0}\nH: {a.fitter.horizontalFit}  Min {Fmt(minW)}  Max {Fmt(maxW)}  {wState}\nV: {a.fitter.verticalFit}  Min {Fmt(minH)}  Max {Fmt(maxH)}  {hState}";
+                a.info.text = $"Size: {rect.width:0} x {rect.height:0}\nH: {a.fitter.horizontalFit}  Min {Fmt(minW)}  Max {Fmt(maxW)}  {widthState}\nV: {a.fitter.verticalFit}  Min {Fmt(minH)}  Max {Fmt(maxH)}  {heightState}";
             }
 
             if (a.contentOutline != null) { a.contentOutline.effectColor = hit ? hitOutline : (a.isClamped ? new Color(0.165f, 0.494f, 0.231f, 0.9f) : new Color(0.408f, 0.439f, 0.463f, 0.8f)); a.contentOutline.effectDistance = new Vector2(2, -2); }
 
             var areaRect = a.rangeArea;
-            float halfW = areaRect != null ? areaRect.rect.width / 2f : 300f;
-            float halfH = areaRect != null ? areaRect.rect.height / 2f : 250f;
 
             if (a.labelLayoutElement != null)
             {
@@ -308,12 +306,12 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
         private void RefreshContentButtons() => RefreshButtons(contentButtons, _contentIndex, controlSelected, controlNormal, controlSelectedText, controlNormalText);
         private void RefreshControls()
         {
-            RefreshButtons(hFitButtons, (int)_hFit, controlSelected, controlNormal, controlSelectedText, controlNormalText);
-            RefreshButtons(vFitButtons, (int)_vFit, controlSelected, controlNormal, controlSelectedText, controlNormalText);
-            SetLimit(minWOff, minWValue, _minW);
-            SetLimit(maxWOff, maxWValue, _maxW);
-            SetLimit(minHOff, minHValue, _minH);
-            SetLimit(maxHOff, maxHValue, _maxH);
+            RefreshButtons(hFitButtons, (int)_horizontalFit, controlSelected, controlNormal, controlSelectedText, controlNormalText);
+            RefreshButtons(vFitButtons, (int)_verticalFit, controlSelected, controlNormal, controlSelectedText, controlNormalText);
+            SetLimit(minWOff, minWValue, _minWidth);
+            SetLimit(maxWOff, maxWValue, _maxWidth);
+            SetLimit(minHOff, minHValue, _minHeight);
+            SetLimit(maxHOff, maxHValue, _maxHeight);
             UpdateStats();
         }
 
@@ -342,7 +340,7 @@ namespace MUD.Modules.ClampedContentSizeFitter.Samples
         {
             if (statsText == null) return;
             var c = ContentValues[_contentIndex].Split('\n')[0];
-            statsText.text = $"H Fit: {_hFit}\nV Fit: {_vFit}\nMinW: {Fmt(_minW)}  MaxW: {Fmt(_maxW)}\nMinH: {Fmt(_minH)}  MaxH: {Fmt(_maxH)}\nContent: {c}";
+            statsText.text = $"H Fit: {_horizontalFit}\nV Fit: {_verticalFit}\nMinW: {Fmt(_minWidth)}  MaxW: {Fmt(_maxWidth)}\nMinH: {Fmt(_minHeight)}  MaxH: {Fmt(_maxHeight)}\nContent: {c}";
         }
 
         private static string AxisState(float size, ContentSizeFitter.FitMode fit, float min, float max, bool isClamped)

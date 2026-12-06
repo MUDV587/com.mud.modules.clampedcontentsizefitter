@@ -9,11 +9,11 @@ Import **ClampedContentSizeFitter Demo** from Unity Package Manager.
 
 ### Built-in cases
 
-- **H / Min Width** - content narrower than `minWidth`; CSF shrinks, CCSF keeps minimum width.
-- **H / Max Width** - content wider than `maxWidth`; CSF grows, CCSF clamps.
+- **H / Min Width** - content narrower than `MinWidth`; CSF shrinks, CCSF keeps minimum width.
+- **H / Max Width** - content wider than `MaxWidth`; CSF grows, CCSF clamps.
 - **H / Min + Max Width** - short hits min, long hits max.
-- **V / Min Height** - content shorter than `minHeight`; CSF shrinks, CCSF keeps minimum height.
-- **V / Max Height** - content taller than `maxHeight`; CSF grows, CCSF clamps.
+- **V / Min Height** - content shorter than `MinHeight`; CSF shrinks, CCSF keeps minimum height.
+- **V / Max Height** - content taller than `MaxHeight`; CSF grows, CCSF clamps.
 - **V / Min + Max Height** - few lines hit min, many lines hit max.
 - **Playground** - freely adjust fit modes, min/max limits, and content.
 

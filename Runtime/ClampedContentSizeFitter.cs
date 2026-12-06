@@ -3,79 +3,161 @@ using UnityEngine.UI;
 
 namespace MUD.Modules.ClampedContentSizeFitter
 {
+    /// <summary>
+    /// A <see cref="ContentSizeFitter"/> that additionally clamps the fitted size on each axis
+    /// to an optional minimum and maximum. A limit of <see cref="DisabledSentinel"/> disables that limit.
+    /// </summary>
     [AddComponentMenu("Layout/Clamped Content Size Fitter", 142)]
     [ExecuteAlways]
     [RequireComponent(typeof(RectTransform))]
     public class ClampedContentSizeFitter : ContentSizeFitter
     {
-        RectTransform m_RectTransform;
+        /// <summary>Sentinel value meaning a min/max limit is disabled. Any negative value disables it at runtime.</summary>
+        public const float DisabledSentinel = -1f;
 
-        [SerializeField] private float m_MinWidth = -1;
-        [SerializeField] private float m_MaxWidth = -1;
-        [SerializeField] private float m_MinHeight = -1;
-        [SerializeField] private float m_MaxHeight = -1;
+        [System.NonSerialized] private RectTransform _rectTransform;
 
-        public float minWidth
+        [SerializeField, Tooltip("Minimum width in local units. DisabledSentinel (-1) or any negative value disables it. Does nothing when horizontal fit is Unconstrained. NaN/Infinity are normalized to disabled.")]
+        private float _minWidth = DisabledSentinel;
+
+        [SerializeField, Tooltip("Maximum width in local units. DisabledSentinel (-1) or any negative value disables it. Does nothing when horizontal fit is Unconstrained. NaN/Infinity are normalized to disabled.")]
+        private float _maxWidth = DisabledSentinel;
+
+        [SerializeField, Tooltip("Minimum height in local units. DisabledSentinel (-1) or any negative value disables it. Does nothing when vertical fit is Unconstrained. NaN/Infinity are normalized to disabled.")]
+        private float _minHeight = DisabledSentinel;
+
+        [SerializeField, Tooltip("Maximum height in local units. DisabledSentinel (-1) or any negative value disables it. Does nothing when vertical fit is Unconstrained. NaN/Infinity are normalized to disabled.")]
+        private float _maxHeight = DisabledSentinel;
+
+        /// <summary>
+        /// Minimum width in local units applied when horizontal fitting is not <see cref="FitMode.Unconstrained"/>.
+        /// <see cref="DisabledSentinel"/> (or any negative value) disables the minimum. NaN/Infinity are normalized to disabled.
+        /// </summary>
+        public float MinWidth
         {
-            get => m_MinWidth;
-            set { if (m_MinWidth == value) return; m_MinWidth = value; SetDirty(); }
+            get => NormalizeLimit(_minWidth);
+            set
+            {
+                _minWidth = NormalizeLimit(value);
+                NormalizeRange();
+                SetDirty();
+            }
         }
 
-        public float maxWidth
+        /// <summary>
+        /// Maximum width in local units applied when horizontal fitting is not <see cref="FitMode.Unconstrained"/>.
+        /// <see cref="DisabledSentinel"/> (or any negative value) disables the maximum. NaN/Infinity are normalized to disabled.
+        /// </summary>
+        public float MaxWidth
         {
-            get => m_MaxWidth;
-            set { if (m_MaxWidth == value) return; m_MaxWidth = value; SetDirty(); }
+            get => NormalizeLimit(_maxWidth);
+            set
+            {
+                _maxWidth = NormalizeLimit(value);
+                NormalizeRange();
+                SetDirty();
+            }
         }
 
-        public float minHeight
+        /// <summary>
+        /// Minimum height in local units applied when vertical fitting is not <see cref="FitMode.Unconstrained"/>.
+        /// <see cref="DisabledSentinel"/> (or any negative value) disables the minimum. NaN/Infinity are normalized to disabled.
+        /// </summary>
+        public float MinHeight
         {
-            get => m_MinHeight;
-            set { if (m_MinHeight == value) return; m_MinHeight = value; SetDirty(); }
+            get => NormalizeLimit(_minHeight);
+            set
+            {
+                _minHeight = NormalizeLimit(value);
+                NormalizeRange();
+                SetDirty();
+            }
         }
 
-        public float maxHeight
+        /// <summary>
+        /// Maximum height in local units applied when vertical fitting is not <see cref="FitMode.Unconstrained"/>.
+        /// <see cref="DisabledSentinel"/> (or any negative value) disables the maximum. NaN/Infinity are normalized to disabled.
+        /// </summary>
+        public float MaxHeight
         {
-            get => m_MaxHeight;
-            set { if (m_MaxHeight == value) return; m_MaxHeight = value; SetDirty(); }
+            get => NormalizeLimit(_maxHeight);
+            set
+            {
+                _maxHeight = NormalizeLimit(value);
+                NormalizeRange();
+                SetDirty();
+            }
         }
 
+        /// <summary>
+        /// Runs base horizontal fitting, then clamps width to min/max when horizontal fitting is not
+        /// <see cref="FitMode.Unconstrained"/>.
+        /// </summary>
         public override void SetLayoutHorizontal()
         {
             base.SetLayoutHorizontal();
-            ClampAxis(0);
+            ClampAxis(RectTransform.Axis.Horizontal);
         }
 
+        /// <summary>
+        /// Runs base vertical fitting, then clamps height to min/max when vertical fitting is not
+        /// <see cref="FitMode.Unconstrained"/>.
+        /// </summary>
         public override void SetLayoutVertical()
         {
             base.SetLayoutVertical();
-            ClampAxis(1);
+            ClampAxis(RectTransform.Axis.Vertical);
         }
 
-        void ClampAxis(int axis)
+        private void ClampAxis(RectTransform.Axis axis)
         {
-            var fitting = axis == 0 ? horizontalFit : verticalFit;
-            if (fitting == FitMode.Unconstrained)
+            bool isHorizontal = axis == RectTransform.Axis.Horizontal;
+            FitMode fitMode = isHorizontal ? horizontalFit : verticalFit;
+            if (fitMode == FitMode.Unconstrained)
                 return;
 
-            float min = axis == 0 ? m_MinWidth : m_MinHeight;
-            float max = axis == 0 ? m_MaxWidth : m_MaxHeight;
-            if (min >= 0 && max >= 0 && min > max)
+            float minLimit = NormalizeLimit(isHorizontal ? _minWidth : _minHeight);
+            float maxLimit = NormalizeLimit(isHorizontal ? _maxWidth : _maxHeight);
+            NormalizePair(ref minLimit, ref maxLimit);
+
+            if (_rectTransform == null)
+                _rectTransform = GetComponent<RectTransform>();
+
+            // Clamp the actual rendered size, not sizeDelta. On stretched anchors,
+            // rect.size == sizeDelta + parentSize * (anchorMax - anchorMin).
+            float currentSize = isHorizontal ? _rectTransform.rect.width : _rectTransform.rect.height;
+            float clampedSize = currentSize;
+            if (minLimit >= 0f) clampedSize = Mathf.Max(clampedSize, minLimit);
+            if (maxLimit >= 0f) clampedSize = Mathf.Min(clampedSize, maxLimit);
+            _rectTransform.SetSizeWithCurrentAnchors(axis, clampedSize);
+        }
+
+        private static float NormalizeLimit(float value)
+        {
+            // Disabled for NaN/Infinity; any negative value disables the limit.
+            if (float.IsNaN(value) || float.IsInfinity(value) || value < 0f)
+                return DisabledSentinel;
+            return value;
+        }
+
+        private void NormalizeRange()
+        {
+            NormalizePair(ref _minWidth, ref _maxWidth);
+            NormalizePair(ref _minHeight, ref _maxHeight);
+        }
+
+        private static void NormalizePair(ref float min, ref float max)
+        {
+            min = NormalizeLimit(min);
+            max = NormalizeLimit(max);
+            if (min >= 0f && max >= 0f && min > max)
                 max = min;
-
-            if (m_RectTransform == null)
-                m_RectTransform = (RectTransform)transform;
-
-            float size = m_RectTransform.sizeDelta[axis];
-            if (min >= 0) size = Mathf.Max(size, min);
-            if (max >= 0) size = Mathf.Min(size, max);
-            m_RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis)axis, size);
         }
 
 #if UNITY_EDITOR
         protected override void OnValidate()
         {
-            if (m_MinWidth >= 0 && m_MaxWidth >= 0 && m_MinWidth > m_MaxWidth) m_MaxWidth = m_MinWidth;
-            if (m_MinHeight >= 0 && m_MaxHeight >= 0 && m_MinHeight > m_MaxHeight) m_MaxHeight = m_MinHeight;
+            NormalizeRange();
             base.OnValidate();
         }
 #endif

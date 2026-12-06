@@ -9,11 +9,11 @@
 
 ### 内置案例
 
-- **H / Min Width** - 内容窄于 `minWidth`；CSF 缩小，CCSF 保持最小宽度。
-- **H / Max Width** - 内容宽于 `maxWidth`；CSF 增长，CCSF clamp 到上限。
+- **H / Min Width** - 内容窄于 `MinWidth`；CSF 缩小，CCSF 保持最小宽度。
+- **H / Max Width** - 内容宽于 `MaxWidth`；CSF 增长，CCSF clamp 到上限。
 - **H / Min + Max Width** - 短内容命中 min，长内容命中 max。
-- **V / Min Height** - 内容矮于 `minHeight`；CSF 缩小，CCSF 保持最小高度。
-- **V / Max Height** - 内容高于 `maxHeight`；CSF 增长，CCSF clamp 到上限。
+- **V / Min Height** - 内容矮于 `MinHeight`；CSF 缩小，CCSF 保持最小高度。
+- **V / Max Height** - 内容高于 `MaxHeight`；CSF 增长，CCSF clamp 到上限。
 - **V / Min + Max Height** - 少行命中 min，多行命中 max。
 - **Playground** - 自由调整 Fit 模式、min/max 限制和内容。
 
