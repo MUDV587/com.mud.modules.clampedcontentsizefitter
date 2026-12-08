@@ -7,12 +7,12 @@
 
 ## 示例
 
-- Horizontal Fit：`Preferred Size`
-- Min Width：`100`
-- Max Width：`400`
+- Horizontal Fit：`PreferredSize`
+- Min Width（`MinWidth`）：`100`
+- Max Width（`MaxWidth`）：`400`
 
-当内容首选宽度小于 100 时，最终宽度为 100；大于 400 时，最终宽度为 400。
+当内容首选宽度小于 100 时，最终宽度为 100；大于 400 时，最终宽度为 400。若 `MinWidth > MaxWidth`, `MaxWidth` 会归一化为 `MinWidth`.
 
 ## 禁用限制
 
-将限制设为禁用（`-1`）。Inspector 开关会自动处理该值。
+将限制设为禁用（`ClampedContentSizeFitter.DisabledSentinel`, `-1`）。任意负数在运行时关闭；`NaN` / `Infinity` 会归一化为 disabled。Inspector 开关会自动处理该值。

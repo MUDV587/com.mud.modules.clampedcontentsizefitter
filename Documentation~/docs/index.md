@@ -4,7 +4,7 @@
 
 It keeps the familiar ContentSizeFitter workflow: choose a fit mode per axis, then optionally clamp the final size.
 
-![H / Max Width](images/demo-h-max-width.png)
+![H / Max Width](images/demo-h-max-width.gif)
 
 ## Highlights
 

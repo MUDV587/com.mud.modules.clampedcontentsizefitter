@@ -7,12 +7,12 @@
 
 ## Example
 
-- Horizontal Fit: `Preferred Size`
-- Min Width: `100`
-- Max Width: `400`
+- Horizontal Fit: `PreferredSize`
+- Min Width (`MinWidth`): `100`
+- Max Width (`MaxWidth`): `400`
 
-If preferred content width is smaller than 100, the final width becomes 100. If larger than 400, it becomes 400.
+If preferred content width is smaller than 100, the final width becomes 100. If larger than 400, it becomes 400. If `MinWidth > MaxWidth`, `MaxWidth` is normalized to `MinWidth`.
 
 ## Disable a Limit
 
-Set the limit to disabled (`-1`). The inspector toggle controls this automatically.
+Set the limit to disabled (`ClampedContentSizeFitter.DisabledSentinel`, `-1`). Any negative value disables it at runtime; `NaN`/`Infinity` are normalized to disabled. The inspector toggle controls this automatically.

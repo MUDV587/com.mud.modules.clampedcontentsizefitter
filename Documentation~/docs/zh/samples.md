@@ -5,7 +5,7 @@
 ## 包含内容
 
 - **ClampedContentSizeFitterDemo.unity** - 单场景 demo：左侧功能/案例列表，中间左右对比，右侧说明与参数调节面板。
-- **ClampedContentSizeFitterDemo.cs** - 构建 demo UI，处理案例切换、内容切换和实时参数调整。
+- **ClampedContentSizeFitterDemo.cs** - 接线 scene-baked demo UI，处理案例切换、内容切换和实时参数调整。
 
 ### 内置案例
 
@@ -19,22 +19,14 @@
 
 每个对比区显示 MIN/MAX 半透明范围背景，内容外框随内容变化，便于观察是否超出限制区域。
 
-### 截图
+### 动态 GIF
 
 | H / Min Width | H / Max Width | H / Min + Max Width |
 |---|---|---|
-| ![H Min Width](../images/demo-h-min-width.png) | ![H Max Width](../images/demo-h-max-width.png) | ![H Min+Max Width](../images/demo-h-min-max-width.png) |
+| ![H Min Width](../images/demo-h-min-width.gif) | ![H Max Width](../images/demo-h-max-width.gif) | ![H Min+Max Width](../images/demo-h-min-max-width.gif) |
 
 | V / Min Height | V / Max Height | V / Min + Max Height |
 |---|---|---|
-| ![V Min Height](../images/demo-v-min-height.png) | ![V Max Height](../images/demo-v-max-height.png) | ![V Min+Max Height](../images/demo-v-min-max-height.png) |
+| ![V Min Height](../images/demo-v-min-height.gif) | ![V Max Height](../images/demo-v-max-height.gif) | ![V Min+Max Height](../images/demo-v-min-max-height.gif) |
 
-### 边界 GIF
-
-| H / Max Width | H / Min + Max Width |
-|---|---|
-| ![H Max Width](../images/demo-h-max-width.gif) | ![H Min+Max Width](../images/demo-h-min-max-width.gif) |
-
-| H / Min Width | V / Min + Max Height |
-|---|---|
-| ![H Min Width](../images/demo-h-min-width.gif) | ![V Min+Max Height](../images/demo-v-min-max-height.gif) |
+每个 GIF 使用真实 sample 交互：选择左侧对应 case，然后 `Content_Small` → `Content_Medium` → `Content_Large` → back. PNG screenshots 保留。

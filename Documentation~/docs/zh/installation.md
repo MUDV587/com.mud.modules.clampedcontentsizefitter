@@ -8,7 +8,7 @@
 4. 输入：
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0
 ```
 
 ## manifest.json
@@ -16,7 +16,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 在 `Packages/manifest.json` 中添加：
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0"
 ```
 
 ## 环境要求

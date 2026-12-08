@@ -10,19 +10,19 @@
 
 ### H / Max Width
 
-![H / Max Width](Documentation~/docs/images/demo-h-max-width.png)
+![H / Max Width](Documentation~/docs/images/demo-h-max-width.gif)
 
 ### H / Min + Max Width
 
-![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.png)
+![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.gif)
 
 ### V / Max Height
 
-![V / Max Height](Documentation~/docs/images/demo-v-max-height.png)
+![V / Max Height](Documentation~/docs/images/demo-v-max-height.gif)
 
 ### V / Min + Max Height
 
-![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.png)
+![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.gif)
 
 ## 边界演示
 
@@ -57,7 +57,7 @@
 4. 输入：
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0
 ```
 
 5. 点击 **Add**。
@@ -67,7 +67,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 在 `Packages/manifest.json` 中添加：
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0"
 ```
 
 ## 快速开始
@@ -77,12 +77,12 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 3. 启用需要的 clamp 字段并设置 min/max。
 4. 组件会先按 ContentSizeFitter 计算尺寸，再将受控轴夹取到配置范围内。
 
-> `-1` 表示该限制未启用。
+> `ClampedContentSizeFitter.DisabledSentinel`（`-1`）表示该限制未启用。任意负数在运行时关闭；`NaN` / `Infinity` 会归一化为 disabled。
 
 ## 行为说明
 
 - Clamp 在基类 `SetLayoutHorizontal()` / `SetLayoutVertical()` 计算完成后执行。
-- 当 min/max 同时启用且 `min > max` 时，会统一归一化为 `max = min`。
+- 当 min/max 同时启用且 `min > max` 时，property setter、`OnValidate` 与 layout 都会统一归一化为 `max = min`。
 - `Unconstrained` 轴不会被修改。
 - 组件包含 `[ExecuteAlways]`，并在 **Layout/Clamped Content Size Fitter** 菜单中可添加。
 
@@ -91,7 +91,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 在 Package Manager 中导入 **ClampedContentSizeFitter Demo**。示例包含：
 
 - `ClampedContentSizeFitterDemo.unity` - 单场景 demo：左侧为功能/案例列表，中间为左右对比（原生 `ContentSizeFitter` vs `ClampedContentSizeFitter`），右侧为说明与参数调节面板。
-- `ClampedContentSizeFitterDemo.cs` - 构建 demo UI，处理案例切换、内容切换和实时参数调整。
+- `ClampedContentSizeFitterDemo.cs` - 接线 scene-baked demo UI，处理案例切换、内容切换和实时参数调整。
 
 ## 文档
 

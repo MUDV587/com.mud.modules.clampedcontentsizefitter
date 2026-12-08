@@ -10,19 +10,19 @@
 
 ### H / Max Width
 
-![H / Max Width](Documentation~/docs/images/demo-h-max-width.png)
+![H / Max Width](Documentation~/docs/images/demo-h-max-width.gif)
 
 ### H / Min + Max Width
 
-![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.png)
+![H / Min + Max Width](Documentation~/docs/images/demo-h-min-max-width.gif)
 
 ### V / Max Height
 
-![V / Max Height](Documentation~/docs/images/demo-v-max-height.png)
+![V / Max Height](Documentation~/docs/images/demo-v-max-height.gif)
 
 ### V / Min + Max Height
 
-![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.png)
+![V / Min + Max Height](Documentation~/docs/images/demo-v-min-max-height.gif)
 
 ## Boundary Demos
 
@@ -57,7 +57,7 @@
 4. Enter:
 
 ```text
-https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
+https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0
 ```
 
 5. Click **Add**.
@@ -67,7 +67,7 @@ https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1
 Add this entry to `Packages/manifest.json`:
 
 ```json
-"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.1.1"
+"com.mud.modules.clampedcontentsizefitter": "https://github.com/MUDV587/com.mud.modules.clampedcontentsizefitter.git#v0.2.0"
 ```
 
 ## Quick Start
@@ -77,12 +77,12 @@ Add this entry to `Packages/manifest.json`:
 3. Enable the clamp fields you need and set min/max values.
 4. The fitted axis size is calculated by ContentSizeFitter, then clamped to the configured range.
 
-> A value of `-1` means the limit is disabled.
+> `ClampedContentSizeFitter.DisabledSentinel` (`-1`) disables a limit. Any negative value disables it at runtime; `NaN`/`Infinity` are normalized to disabled.
 
 ## Behavior Notes
 
 - Clamping runs after the base `ContentSizeFitter` layout calculation in `SetLayoutHorizontal()` / `SetLayoutVertical()`.
-- When both min and max are enabled and `min > max`, the range is normalized consistently (`max = min`).
+- When both min and max are enabled and `min > max`, the range is normalized consistently (`max = min`) in property setters, `OnValidate`, and layout.
 - `Unconstrained` axes are not modified.
 - The component includes `[ExecuteAlways]` and an `AddComponentMenu` entry under **Layout/Clamped Content Size Fitter**.
 
@@ -91,7 +91,7 @@ Add this entry to `Packages/manifest.json`:
 Import **ClampedContentSizeFitter Demo** from Package Manager. The sample includes:
 
 - `ClampedContentSizeFitterDemo.unity` - Single-scene demo with a left feature/case list, middle side-by-side comparison (native `ContentSizeFitter` vs `ClampedContentSizeFitter`), and right description/parameter panel.
-- `ClampedContentSizeFitterDemo.cs` - Builds the demo UI and handles case switching, content switching, and live parameter adjustments.
+- `ClampedContentSizeFitterDemo.cs` - Wires scene-baked demo UI and handles case switching, content switching, and live parameter adjustments.
 
 ## Documentation
 
